@@ -3,7 +3,7 @@
     "keyboard_name": "custom_split_keyboard",
     "maintainer": "jpkieper",
     "development_board": "promicro",
-    "diode_direction": "ROW2COL",
+    "diode_direction": "COL2ROW",
     "features": {
         "bootmagic": true,
         "extrakey": true,
