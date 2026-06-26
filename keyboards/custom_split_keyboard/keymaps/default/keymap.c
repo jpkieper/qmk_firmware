@@ -19,7 +19,7 @@ const uint16_t PROGMEM num_combo[] = {KC_D, KC_F, COMBO_END};
 const uint16_t PROGMEM let_combo[] = {KC_4, KC_5, COMBO_END};
 combo_t key_combos[] = {
     [CMB_NUM] = COMBO(num_combo, TG(_numbers)),
-    [CMB_NUM] = COMBO(let_combo, TG(_letterLeft)),
+    [CMB_NUM] = COMBO(let_combo, TG(_lettersLeft)),
 };
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
