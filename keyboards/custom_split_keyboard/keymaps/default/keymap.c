@@ -54,7 +54,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_LSFT,   DE_SS,   KC_L,     KC_K,    KC_J,    KC_H,
         KC_LCTL,   DE_UDIA, DE_ODIA,  DE_ADIA, KC_M,    KC_N,
   
-        KC_COMMA,  KC_BSPC, KC_DOT,
+        KC_COMMA,  KC_DEL, KC_DOT,
         KC_ENT,    TD(TD_SPC_TAB),  TO(_lettersLeft)
     ),
         [_numbers] = LAYOUT(
