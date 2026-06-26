@@ -16,10 +16,8 @@ enum combos {
 };
 
 const uint16_t PROGMEM num_combo[] = {KC_D, KC_F, COMBO_END};
-const uint16_t PROGMEM let_combo[] = {KC_4, KC_5, COMBO_END};
 combo_t key_combos[] = {
-    [CMB_NUM] = COMBO(num_combo, TG(_numbers)),
-    [CMB_NUM] = COMBO(let_combo, TG(_lettersLeft)),
+    [CMB_NUM] = COMBO(num_combo, TO(_numbers)),
 };
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
@@ -29,7 +27,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_LCTL,  KC_Z,     KC_X,    KC_C,    KC_V,    KC_B,
 
         KC_COMMA, KC_BSPC, KC_DOT,
-        KC_ENT,   KC_SPC,  TG(_lettersRight)
+        KC_ENT,   KC_SPC,  TO(_lettersRight)
     ),
     [_lettersRight] = LAYOUT(
         KC_ESC,    KC_P,    KC_O,     KC_I,    KC_U,    DE_Z,
@@ -37,7 +35,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_LCTL,   DE_UDIA, DE_ODIA,  DE_ADIA, KC_M,    KC_N,
   
         KC_COMMA,  KC_BSPC, KC_DOT,
-        KC_ENT,    KC_SPC,  TG(_lettersLeft)
+        KC_ENT,    KC_SPC,  TO(_lettersLeft)
     ),
         [_numbers] = LAYOUT(
         KC_ESC,    KC_NO, KC_7,     KC_8,    KC_9,    KC_NO,
@@ -45,6 +43,6 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_ALGR,   KC_NO, KC_1,     KC_2,    KC_3,    KC_0,
   
         KC_COMMA,  KC_BSPC, KC_DOT,
-        KC_ENT,    KC_SPC,  KC_NO
+        KC_ENT,    KC_SPC,  TO(_lettersLeft)
     )
 };
