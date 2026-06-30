@@ -19,12 +19,12 @@ enum combos {
 
 
 const uint16_t PROGMEM num_combo[] = {KC_D, KC_F, COMBO_END};
-const uint16_t PROGMEM at_combo[] = {KC_RALT, KC_1, COMBO_END};
-const uint16_t PROGMEM eur_combo[] = {KC_RALT, KC_4, COMBO_END};
+const uint16_t PROGMEM at_combo[] = {KC_1, KC_2, COMBO_END};
+const uint16_t PROGMEM eur_combo[] = {KC_4, KC_5, COMBO_END};
 combo_t key_combos[] = {
     [CMB_NUM] = COMBO(num_combo, TO(_numbers)),
-    [CMB_AT] = COMBO(at_combo, RALT(DE_Q)),
-    [CMB_EUR] = COMBO(eur_combo, RALT(DE_E)),
+    [CMB_AT] = COMBO(at_combo, RALT(KC_Q)),
+    [CMB_EUR] = COMBO(eur_combo, RALT(KC_E)),
 };
 
 enum {
