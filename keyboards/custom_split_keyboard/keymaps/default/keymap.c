@@ -4,6 +4,7 @@
 
 enum layers {
     _base,
+    _num,
 };
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
@@ -15,15 +16,35 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
         // left thumbs
         KC_COMMA, KC_BSPC, KC_DOT,
-        KC_DEL, KC_SPC, KC_ENT,
+        TO(_num), KC_SPC, KC_ENT,
 
         // right half main
         KC_Y, KC_U, KC_I, KC_O, KC_P, DE_UDIA,
         KC_H, KC_J, KC_K, KC_L, DE_ODIA, DE_ADIA,
-        KC_0, KC_B, KC_N, KC_M, KC_0, KC_0,
+        KC_0, KC_B, KC_N, KC_M, KC_MINS, KC_RALT,
 
         // right thumbs
         KC_DOT, KC_BSPC, KC_COMMA,
-        KC_ENT, KC_SPC, KC_LSFT
+        KC_ENT, KC_SPC, TO(_num)
+    ),
+
+    [_num] = LAYOUT(
+        // left half main
+        KC_ESC, KC_Q,  KC_7, KC_8, KC_9, KC_T,
+        KC_LSFT, KC_A, KC_4, KC_5, KC_6, KC_G,
+        KC_LCTL, KC_Z, KC_1, KC_2, KC_3, KC_0,
+
+        // left thumbs
+        KC_COMMA, KC_BSPC, KC_DOT,
+        TO(_base), KC_SPC, KC_ENT,
+
+        // right half main
+        KC_Y, KC_U, KC_I, KC_O, KC_P, DE_UDIA,
+        KC_H, KC_J, KC_K, KC_L, DE_ODIA, DE_ADIA,
+        KC_0, KC_B, KC_N, KC_M, KC_MINS, KC_RALT,
+
+        // right thumbs
+        KC_DOT, KC_BSPC, KC_COMMA,
+        KC_LSFT, KC_SPC, TO(_base)
     )
 };
