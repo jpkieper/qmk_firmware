@@ -28,11 +28,9 @@ Enter the bootloader in 3 ways:
 
 
 missing:
-- tab
 - win 
 - alt
 - `
-- entf 
 - pos1
 - ende
 - altgr on letter layers
