@@ -12,7 +12,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         // left half main
         KC_ESC, KC_Q, KC_W, KC_E, KC_R, KC_T,
         KC_LSFT, KC_A, KC_S, KC_D, KC_F, KC_G,
-        KC_LCTL, KC_Z, KC_X, KC_C, KC_V, KC_0,
+        KC_LCTL, KC_Z, KC_X, KC_C, KC_V, DE_MINS,
 
         // left thumbs
         KC_COMMA, KC_BSPC, KC_DOT,
@@ -21,18 +21,18 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         // right half main
         KC_Y, KC_U, KC_I, KC_O, KC_P, DE_UDIA,
         KC_H, KC_J, KC_K, KC_L, DE_ODIA, DE_ADIA,
-        KC_0, KC_B, KC_N, KC_M, KC_MINS, KC_RALT,
+        DE_HASH, KC_B, KC_N, KC_M, DE_SS, KC_RALT,
 
         // right thumbs
-        KC_DOT, KC_BSPC, KC_COMMA,
+        KC_LWIN, KC_DEL, KC_LALT,
         KC_ENT, KC_SPC, TO(_num)
     ),
 
     [_num] = LAYOUT(
         // left half main
-        KC_ESC, KC_Q,  KC_7, KC_8, KC_9, KC_T,
-        KC_LSFT, KC_A, KC_4, KC_5, KC_6, KC_G,
-        KC_LCTL, KC_Z, KC_1, KC_2, KC_3, KC_0,
+        KC_ESC, DE_PLUS,  KC_7, KC_8, KC_9, DE_MINS,
+        KC_LSFT, DE_HASH, KC_4, KC_5, KC_6, DE_CIRC,
+        KC_LCTL, DE_LABK, KC_1, KC_2, KC_3, KC_0,
 
         // left thumbs
         KC_COMMA, KC_BSPC, KC_DOT,
