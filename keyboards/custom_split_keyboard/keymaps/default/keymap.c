@@ -7,6 +7,22 @@ enum layers {
     _num,
 };
 
+enum {
+    TD_SPC_TAB
+};
+
+void dance_space_finished(tap_dance_state_t *state, void *user_data) {
+    if (state->count == 1) {
+        tap_code(KC_SPC);
+    } else {
+        tap_code(KC_TAB);
+    }
+}
+
+tap_dance_action_t tap_dance_actions[] = {
+    [TD_SPC_TAB] = ACTION_TAP_DANCE_FN(dance_space_finished)
+};
+
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_base] = LAYOUT(
         // left half main
@@ -16,7 +32,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
         // left thumbs
         KC_COMMA, KC_BSPC, KC_DOT,
-        TO(_num), KC_SPC, KC_ENT,
+        TO(_num), TD(TD_SPC_TAB), KC_ENT,
 
         // right half main
         KC_Y, KC_U, KC_I, KC_O, KC_P, DE_UDIA,
@@ -25,7 +41,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
         // right thumbs
         KC_LWIN, KC_DEL, KC_LALT,
-        KC_ENT, KC_SPC, TO(_num)
+        KC_ENT, TD(TD_SPC_TAB), KC_CAPS
     ),
 
     [_num] = LAYOUT(
@@ -36,7 +52,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
         // left thumbs
         KC_COMMA, KC_BSPC, KC_DOT,
-        TO(_base), KC_SPC, KC_ENT,
+        TO(_base), TD(TD_SPC_TAB), KC_ENT,
 
         // right half main
         KC_Y, KC_U, KC_I, KC_O, KC_P, DE_UDIA,
@@ -44,7 +60,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_0, KC_B, KC_N, KC_M, KC_MINS, KC_RALT,
 
         // right thumbs
-        KC_DOT, KC_BSPC, KC_COMMA,
-        KC_LSFT, KC_SPC, TO(_base)
+        KC_LWIN, KC_DEL, KC_LALT,
+        KC_ENT, TD(TD_SPC_TAB), KC_CAPS
     )
 };
+

@@ -13,13 +13,13 @@
     },
     "matrix_pins": {
         "cols": ["F7", "F6", "F5", "D1", "B2", "D0"],
-        "rows": ["F4", "B3", "B1", "B5", "B6"]
+        "rows": ["F4", "B3", "B4", "B5", "B6"]
     },
     "url": "https://github.com/jpkieper/qmk_firmware",
     "usb": {
         "device_version": "1.0.0",
-        "pid": "0x2006",
-        "vid": "0xFEED"
+        "pid": "0x2007",
+        "vid": "0xFEEE"
     },
 
     "layouts": {
