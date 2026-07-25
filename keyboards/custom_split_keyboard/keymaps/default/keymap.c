@@ -38,6 +38,7 @@ enum layers {
     _num,
     _oneHandLeft,
     _oneHandRight,
+    _nav,
 };
 
 enum {
@@ -140,7 +141,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
         // right thumbs
         KC_LWIN, KC_DEL, KC_LALT,
-        KC_ENT, TD(TD_SPC_TAB), KC_CAPS
+        KC_ENT, TD(TD_SPC_TAB), MO(_nav)
     ),
 
     [_oneHandRight] = LAYOUT(
@@ -159,6 +160,26 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         // right thumbs
         KC_LWIN, KC_DEL, KC_LALT,
         KC_ENT, TD(TD_SPC_TAB), KC_CAPS
-    )
+    ),
+
+    [_nav] = LAYOUT(
+        // left half main: firmware replacement for the CapsLock/AHK navigation layer
+        KC_ESC,  LALT(KC_F4), KC_UP,    KC_HOME, KC_END,   KC_PGUP,
+        KC_LSFT, KC_LEFT,     KC_DOWN,  KC_RGHT, KC_PGDN,  KC_DEL,
+        KC_LCTL, LALT(KC_LEFT), LCTL(KC_LEFT), LCTL(KC_RGHT), LALT(KC_RGHT), KC_INS,
+
+        // left thumbs
+        KC_COMMA, KC_BSPC, KC_DOT,
+        TD(TD_LAYER_MODE), TD(TD_SPC_TAB), KC_ENT,
+
+        // right half main: app/macro keys that can still be interpreted by AHK per application
+        KC_F13,       KC_F14,       KC_F15,       KC_F16,       KC_F17,       KC_F18,
+        KC_F19,       KC_F20,       KC_F21,       LCTL(KC_C),   LCTL(KC_V),   LCTL(KC_X),
+        LCTL(KC_Z),   LCTL(KC_Y),   LCTL(KC_S),   LCTL(KC_F),   LCTL(KC_A),   KC_RALT,
+
+        // right thumbs
+        KC_LWIN, KC_DEL, KC_LALT,
+        KC_ENT, TD(TD_SPC_TAB), KC_TRNS
+    ),
 };
 
