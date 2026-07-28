@@ -41,18 +41,27 @@ enum layers {
     _nav,
 };
 
+enum custom_keycodes {
+    CK_GRV = SAFE_RANGE,
+};
+
+bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+    if (record->event.pressed) {
+        switch (keycode) {
+            case CK_GRV:
+                tap_code16(DE_GRV);
+                tap_code(KC_SPC);
+                return false;
+        }
+    }
+
+    return true;
+}
+
 enum {
     TD_SPC_TAB,
     TD_LAYER_MODE
 };
-
-void dance_space_finished(tap_dance_state_t *state, void *user_data) {
-    if (state->count == 1) {
-        tap_code(KC_SPC);
-    } else {
-        tap_code(KC_TAB);
-    }
-}
 
 void dance_layer_finished(tap_dance_state_t *state, void *user_data) {
     if (state->count == 1) {
@@ -78,9 +87,8 @@ void dance_layer_finished(tap_dance_state_t *state, void *user_data) {
     }
 }
 
-
 tap_dance_action_t tap_dance_actions[] = {
-    [TD_SPC_TAB] = ACTION_TAP_DANCE_FN(dance_space_finished),
+    [TD_SPC_TAB]    = ACTION_TAP_DANCE_DOUBLE(KC_SPC, KC_TAB),
     [TD_LAYER_MODE] = ACTION_TAP_DANCE_FN(dance_layer_finished),
 };
 
@@ -103,7 +111,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
         // right thumbs
         KC_LWIN, KC_DEL, KC_LALT,
-        KC_ENT, TD(TD_SPC_TAB), KC_CAPS
+        KC_ENT, TD(TD_SPC_TAB), MO(_nav)
     ),
 
     [_num] = LAYOUT(
@@ -119,11 +127,11 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         // right half main
         KC_F1, KC_F2, KC_F3, KC_F4, KC_F5, KC_F6,
         KC_F7, KC_F8, KC_F9, KC_F10, KC_F11, KC_F12,
-        KC_F13, KC_F14, KC_F15, KC_F16, KC_F17, KC_F18,
+        CK_GRV, KC_NO, KC_NO, KC_NO, KC_NO, KC_NO,
 
         // right thumbs
         KC_LWIN, KC_DEL, KC_LALT,
-        KC_ENT, TD(TD_SPC_TAB), KC_CAPS
+        KC_ENT, TD(TD_SPC_TAB), MO(_nav)
     ),
 
     [_oneHandLeft] = LAYOUT(
@@ -159,14 +167,14 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
         // right thumbs
         KC_LWIN, KC_DEL, KC_LALT,
-        KC_ENT, TD(TD_SPC_TAB), KC_CAPS
+        KC_ENT, TD(TD_SPC_TAB), MO(_nav)
     ),
 
     [_nav] = LAYOUT(
         // left half main: firmware replacement for the CapsLock/AHK navigation layer
-        KC_ESC,  LALT(KC_F4), KC_UP,    KC_HOME, KC_END,   KC_PGUP,
-        KC_LSFT, KC_LEFT,     KC_DOWN,  KC_RGHT, KC_PGDN,  KC_DEL,
-        KC_LCTL, LALT(KC_LEFT), LCTL(KC_LEFT), LCTL(KC_RGHT), LALT(KC_RGHT), KC_INS,
+        KC_ESC,  LALT(KC_F4), KC_UP,    KC_HOME, KC_PGUP,  KC_END,
+        KC_LSFT, KC_LEFT,     KC_DOWN,  KC_RGHT, KC_PGDN,  KC_NO,
+        KC_LCTL, LALT(KC_LEFT), LCTL(KC_LEFT), LCTL(KC_RGHT), LALT(KC_RGHT), KC_NO,
 
         // left thumbs
         KC_COMMA, KC_BSPC, KC_DOT,
