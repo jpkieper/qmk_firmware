@@ -57,11 +57,11 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 
         case MOD:
             if (record->event.pressed) {
-                register_code(KC_CAPS);   // visible to AHK as held CapsLock
+                register_code(KC_F24);   // visible to AHK as held CapsLock
                 layer_on(_mod);           // activates firmware navigation layer
             } else {
                 layer_off(_mod);
-                unregister_code(KC_CAPS);
+                unregister_code(KC_F24);
             }
             return false;
     }
@@ -138,7 +138,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         // right half main
         KC_F1, KC_F2, KC_F3, KC_F4, KC_F5, KC_F6,
         KC_F7, KC_F8, KC_F9, KC_F10, KC_F11, KC_F12,
-        CK_GRV, KC_NO, KC_NO, KC_NO, KC_NO, KC_NO,
+        CK_GRV, KC_F14, KC_F15, KC_F16, KC_F17, KC_F18,
 
         // right thumbs
         KC_LWIN, KC_DEL, KC_LALT,
@@ -192,9 +192,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         TD(TD_LAYER_MODE), TD(TD_SPC_TAB), KC_ENT,
 
         // right half main: app/macro keys that can still be interpreted by AHK per application
-        KC_Y, KC_U, KC_I, KC_O, KC_P, DE_UDIA,
-        KC_H, KC_PGUP, KC_K, KC_L, DE_ODIA, DE_ADIA,
-        KC_HOME, KC_PGDN, KC_END, KC_M, DE_SS, KC_RALT,
+        KC_Y,    KC_U,     KC_I,   KC_O, LCTL(KC_LEFT), LCTL(KC_RGHT),
+        KC_H,    KC_PGUP,  KC_K,   KC_L, LALT(KC_LEFT), LALT(KC_RGHT),
+        KC_HOME, KC_PGDN,  KC_END, KC_M, DE_SS,         KC_RALT,
 
         // right thumbs
         KC_LWIN, KC_DEL, KC_LALT,
