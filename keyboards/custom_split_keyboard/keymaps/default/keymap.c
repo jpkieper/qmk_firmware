@@ -38,21 +38,32 @@ enum layers {
     _num,
     _oneHandLeft,
     _oneHandRight,
-    _nav,
+    _mod,
 };
 
 enum custom_keycodes {
     CK_GRV = SAFE_RANGE,
+    MOD,
 };
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
-    if (record->event.pressed) {
-        switch (keycode) {
-            case CK_GRV:
+    switch (keycode) {
+        case CK_GRV:
+            if (record->event.pressed) {
                 tap_code16(DE_GRV);
                 tap_code(KC_SPC);
-                return false;
-        }
+            }
+            return false;
+
+        case MOD:
+            if (record->event.pressed) {
+                register_code(KC_CAPS);   // visible to AHK as held CapsLock
+                layer_on(_mod);           // activates firmware navigation layer
+            } else {
+                layer_off(_mod);
+                unregister_code(KC_CAPS);
+            }
+            return false;
     }
 
     return true;
@@ -111,7 +122,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
         // right thumbs
         KC_LWIN, KC_DEL, KC_LALT,
-        KC_ENT, TD(TD_SPC_TAB), MO(_nav)
+        KC_ENT, TD(TD_SPC_TAB), MOD
     ),
 
     [_num] = LAYOUT(
@@ -131,7 +142,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
         // right thumbs
         KC_LWIN, KC_DEL, KC_LALT,
-        KC_ENT, TD(TD_SPC_TAB), MO(_nav)
+        KC_ENT, TD(TD_SPC_TAB), MOD
     ),
 
     [_oneHandLeft] = LAYOUT(
@@ -149,7 +160,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
         // right thumbs
         KC_LWIN, KC_DEL, KC_LALT,
-        KC_ENT, TD(TD_SPC_TAB), MO(_nav)
+        KC_ENT, TD(TD_SPC_TAB), MOD
     ),
 
     [_oneHandRight] = LAYOUT(
@@ -167,23 +178,23 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
         // right thumbs
         KC_LWIN, KC_DEL, KC_LALT,
-        KC_ENT, TD(TD_SPC_TAB), MO(_nav)
+        KC_ENT, TD(TD_SPC_TAB), MOD
     ),
 
-    [_nav] = LAYOUT(
+    [_mod] = LAYOUT(
         // left half main: firmware replacement for the CapsLock/AHK navigation layer
-        KC_ESC,  LALT(KC_F4), KC_UP,    KC_HOME, KC_PGUP,  KC_END,
-        KC_LSFT, KC_LEFT,     KC_DOWN,  KC_RGHT, KC_PGDN,  KC_NO,
-        KC_LCTL, LALT(KC_LEFT), LCTL(KC_LEFT), LCTL(KC_RGHT), LALT(KC_RGHT), KC_NO,
+        KC_ESC,  LALT(KC_F4), KC_UP,    KC_E,    KC_R,    KC_T,
+        KC_LSFT, KC_LEFT,     KC_DOWN,  KC_RGHT, KC_F,    KC_G,
+        KC_LCTL, KC_Z,        KC_X,     KC_C,    KC_V,    KC_0,
 
         // left thumbs
         KC_COMMA, KC_BSPC, KC_DOT,
         TD(TD_LAYER_MODE), TD(TD_SPC_TAB), KC_ENT,
 
         // right half main: app/macro keys that can still be interpreted by AHK per application
-        KC_F13,       KC_F14,       KC_F15,       KC_F16,       KC_F17,       KC_F18,
-        KC_F19,       KC_F20,       KC_F21,       LCTL(KC_C),   LCTL(KC_V),   LCTL(KC_X),
-        LCTL(KC_Z),   LCTL(KC_Y),   LCTL(KC_S),   LCTL(KC_F),   LCTL(KC_A),   KC_RALT,
+        KC_Y, KC_U, KC_I, KC_O, KC_P, DE_UDIA,
+        KC_H, KC_PGUP, KC_K, KC_L, DE_ODIA, DE_ADIA,
+        KC_HOME, KC_PGDN, KC_END, KC_M, DE_SS, KC_RALT,
 
         // right thumbs
         KC_LWIN, KC_DEL, KC_LALT,
